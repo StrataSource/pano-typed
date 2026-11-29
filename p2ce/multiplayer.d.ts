@@ -48,7 +48,7 @@ declare const enum LobbyState {
 /**
  * Internal representation of a player in the lobby UI.
  */
-interface LobbyPlayer {
+declare interface LobbyPlayer {
 	owner: boolean; // Creator/host of the lobby.
 	id: steamID;
 	name: string;
@@ -59,7 +59,7 @@ interface LobbyPlayer {
 /**
  * Campaign data and state of the lobby for each client to have,
  */
-interface LobbyData {
+declare interface LobbyData {
 	state: LobbyState; // Lobby general state for the client.
 	campaign: string; // Full campaign ID. `${bucket.id}/${campaign.id}`
 	chapter: string; // String name of the chapter as defined by the campaign script.
