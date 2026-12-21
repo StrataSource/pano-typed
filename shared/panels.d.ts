@@ -937,6 +937,9 @@ declare interface SettingsSlider extends AbstractPanel<'SettingsSlider'> {
 declare interface SettingsKeyBinder extends AbstractPanel<'SettingsKeyBinder'> {
 	bind: string;
 
+	/** Gamemode whose binds this edits, or 0 for the binds shared by all gamemodes */
+	gamemode: number;
+
 	OnShow(): void;
 }
 
