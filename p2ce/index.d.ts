@@ -7,8 +7,9 @@
 /// <reference path="./events.d.ts" />
 /// <reference path="./weapons.d.ts" />
 /// <reference path="./achievements.d.ts" />
-/// <reference path="./saverestore.d.ts" />
+/// <reference path="./gamesaves.d.ts" />
 /// <reference path="./workshop.d.ts" />
+/// <reference path="./portal2.d.ts" />
 
 declare namespace GameStateAPI {
 	/** Returns true if this is a playtest build of P2CE */
