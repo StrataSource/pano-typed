@@ -956,6 +956,15 @@ declare interface SettingsKeyBinder extends AbstractPanel<'SettingsKeyBinder'> {
 	bind: string;
 
 	OnShow(): void;
+
+	/** Whether any key is currently bound to the command in `bind` */
+	IsBound(): boolean;
+
+	/** Binds the next key pressed, as if the panel was clicked. Does nothing if any keybinder is already capturing. */
+	StartCapture(): void;
+
+	/** Stops capturing without changing the bind. Does nothing if this keybinder isn't capturing. */
+	CancelCapture(): void;
 }
 
 declare interface SettingsToggle extends AbstractPanel<'SettingsToggle'> {

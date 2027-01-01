@@ -161,6 +161,8 @@ interface GlobalEventNameMap {
 	'VideoSettingsInit':					() => void,
 	'VideoSettingsResetDefault':			() => void,
 	'ToggleConsole':						() => void,
+	/** Fired after a SettingsKeyBinder stops capturing input, whether a key was bound, unbound, or the capture was cancelled */
+	'SettingsKeyBinder_CaptureEnded':		() => void,
 }
 
 /** Represents the info object provided by a DragEvent */
