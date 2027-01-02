@@ -121,6 +121,8 @@ interface GlobalEventNameMap {
 	'AsyncEvent':							(delay: duration, eventToFire: string) => void,
 	'MainMenuResumeGame':					() => void,
 	'MainMenuPauseGame':					() => void,
+	'MainMenuDisconnect':					() => void,
+	'QuitConfirmed':						() => void,
 	'ShowPauseMenu':						() => void,
 	'HidePauseMenu':						() => void,
 	'ShowMainMenu':							() => void,

@@ -834,8 +834,27 @@ declare namespace VersionAPI {
 }
 
 /** @group api */
+declare namespace StaticHudMenuAPI {
+	/**
+	 * Opens a menu from `cfg/menus`, or closes it if it's already open.
+	 * @returns Whether there's a menu with this name.
+	 */
+	function Show(menuName: string): boolean;
+}
+
+/** @group api */
 declare namespace OptionsMenuAPI {
 	function RestoreKeybdMouseBindingDefaults(): void;
 
 	function ShowSteamControllerBindingsPanel(): void;
+
+	/** Writes cvars and keybinds to the user's config. */
+	function SaveConfig(): void;
+
+	/**
+	 * Sets a cvar to a string value. Only works for the user settings that scripts are allowed to change, which are
+	 * marked with FCVAR_PANORAMA_CAN_WRITE in C++.
+	 * @returns Whether the value was accepted.
+	 */
+	function SetUserSetting(cvar: string, value: string): boolean;
 }
