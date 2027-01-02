@@ -549,7 +549,10 @@ declare namespace UiToolkitAPI {
 	/** Returns a global object that can be used to store global variables you would like to share across js files. */
 	function GetGlobalObject(): Record<string, unknown>;
 
-	/** Hide the tooltip with the given id. */
+	/**
+	 * Hide the tooltip with the given id.
+	 * @deprecated Use {@link UiToolkitAPI.HideTooltip}
+	 */
 	function HideCustomLayoutTooltip(tooltipID: string): void;
 
 	/** Hide the text tooltip */
@@ -590,27 +593,100 @@ declare namespace UiToolkitAPI {
 	/** ReleaseDenyMouseInputToGame takes a handle as parameters previously returned by AddDenyMouseInputToGame */
 	function ReleaseDenyMouseInputToGame(handle: uint64_num | uint64_str): void;
 
-	/** Show a context menu with a specific id and using the given layout. targetPanelID  can be the empty string in which case the cursor position is used to position the context menu. Returns context menu panel. */
+	/**
+	 * Show a popup using the given layout.
+	 *
+	 * The properties of `data` are assigned to the popup's context panel, as if by Object.assign, *before* its layout
+	 * is loaded, so any script in the popup can use them. Values are passed by reference, nothing is serialized, so you
+	 * can  functions, panels, class instances etc.
+	 *
+	 * Avoid keys that already exist on panels (`id`, `style`, `enabled`...), they'll be overwritten.
+	 *
+	 * @example
+	 * // In the popup's script
+	 * export interface RenameData { name: string; onSubmit: (name: string) => void; }
+	 * const { name, onSubmit } = $.GetContextPanel<Panel & RenameData>();
+	 *
+	 * // In the script opening it. Always use `import type`, a normal import may run the popup's script in this panel!
+	 * import type { RenameData } from 'modals/popups/rename';
+	 * UiToolkitAPI.ShowPopup<RenameData>('file://{resources}/layout/modals/popups/rename.xml', {
+	 * 	name: this.name,
+	 * 	onSubmit: (name) => this.rename(name)
+	 * });
+	 *
+	 * @returns The popup's context panel.
+	 */
+	function ShowPopup(layoutFile: string): Panel;
+	function ShowPopup<T extends object>(layoutFile: string, data: T, popupID?: string): Panel & T;
+
+	/**
+	 * Show a context menu using the given layout.
+	 *
+	 * @returns The context menu's context panel, or null if `target` couldn't be found.
+	 */
+	function ShowContextMenu(layoutFile: string, target: string | GenericPanel): Panel;
+	function ShowContextMenu<T extends object>(layoutFile: string, target: string | GenericPanel, data: T, onDismiss?: () => void): Panel & T;
+
+	/**
+	 * Show a tooltip using the given layout. To hide it, pass the same `tooltipID` to
+	 * {@link UiToolkitAPI.HideTooltip}.
+	 *
+	 * Tooltip panels are reused. `data` is assigned every time the tooltip is shown, before TooltipVisible fires, so
+	 * read it when handling that event.
+	 *
+	 * @returns The tooltip's context panel, or null if `target` couldn't be found.
+	 */
+	function ShowTooltip(layoutFile: string, target: string | GenericPanel, tooltipID: string): Panel;
+	function ShowTooltip<T extends object>(layoutFile: string, target: string | GenericPanel, tooltipID: string, data: T): Panel & T;
+
+	/** Hide the tooltip with the given ID, see {@link UiToolkitAPI.ShowTooltip}. */
+	function HideTooltip(tooltipID: string): void;
+
+	/** Hide every visible tooltip. Does nothing if the `panorama_sticky_tooltips` convar is on. */
+	function CloseAllVisibleTooltips(): void;
+
+	/**
+	 * Show a context menu with a specific id and using the given layout. targetPanelID  can be the empty string in which case the cursor position is used to position the context menu. Returns context menu panel.
+	 * @deprecated Use {@link UiToolkitAPI.ShowContextMenu}
+	 */
 	function ShowCustomLayoutContextMenu<T extends GenericPanel = GenericPanel>(targetPanelID: string, contentmenuID: string, layoutFile: string): T;
 
-	/** Show a context menu with a specific id and using the given layout and parameters. targetPanelID  can be the empty string in which case the cursor position is used to position the context menu. Returns context menu panel. */
+	/**
+	 * Show a context menu with a specific id and using the given layout and parameters. targetPanelID  can be the empty string in which case the cursor position is used to position the context menu. Returns context menu panel.
+	 * @deprecated Use {@link UiToolkitAPI.ShowContextMenu}
+	 */
 	function ShowCustomLayoutContextMenuParameters<T extends GenericPanel = GenericPanel>(targetPanelID: string, contentmenuID: string, layoutFile: string, parameters: string): T;
 
-	/** Show a context menu with a specific id and using the given layout and parameters and call a function when dismissed. targetPanelID  can be the empty string in which case the cursor position is used to position the context menu. Returns context menu panel. */
+	/**
+	 * Show a context menu with a specific id and using the given layout and parameters and call a function when dismissed. targetPanelID  can be the empty string in which case the cursor position is used to position the context menu. Returns context menu panel.
+	 * @deprecated Use {@link UiToolkitAPI.ShowContextMenu}
+	 */
 	function ShowCustomLayoutContextMenuParametersDismissEvent<T extends GenericPanel = GenericPanel>(targetPanelID: string, contentmenuID: string, layoutFile: string, parameters: string, dismissJsFunc: unknown): T; 
-	/** Show a tooltip with a specifix id and using the given layout and parameters. */
+	/**
+	 * Show a tooltip with a specifix id and using the given layout and parameters.
+	 * @deprecated Use {@link UiToolkitAPI.ShowTooltip}
+	 */
 	function ShowCustomLayoutParametersTooltip(targetPanelID: string, tooltipID: string, layoutFile: string, parameters: string): boolean;
 	
 	/** Show a tooltip with a specifix id and using the given layout and parameters. Also apply a CSS class named "style" (to the tooltip root panel) in order to allow custom styling (eg. "Tooltip_NoArrow" to remove tooltip's arrow). */
 	function ShowCustomLayoutParametersTooltipStyled(targetPanelID: string, tooltipID: string, layoutFile: string, parameters: string, style: string): boolean;
 
-	/** Show a popup that lets you specify a layout. */
+	/**
+	 * Show a popup that lets you specify a layout.
+	 * @deprecated Use {@link UiToolkitAPI.ShowPopup}
+	 */
 	function ShowCustomLayoutPopup<T extends GenericPanel = GenericPanel>(popupID: string, layoutFile: string): T;
 
-	/** Show a popup that lets you specify a layout and parameters. */
+	/**
+	 * Show a popup that lets you specify a layout and parameters.
+	 * @deprecated Use {@link UiToolkitAPI.ShowPopup}
+	 */
 	function ShowCustomLayoutPopupParameters<T extends GenericPanel = GenericPanel>(popupID: string, layoutFile: string, parameters: string): T;
 
-	/** Show a tooltip with a specifix id and using the given layout. */
+	/**
+	 * Show a tooltip with a specifix id and using the given layout.
+	 * @deprecated Use {@link UiToolkitAPI.ShowTooltip}
+	 */
 	function ShowCustomLayoutTooltip(targetPanelID: string, tooltipID: string, layoutFile: string): boolean;
 
 	/** Show a tooltip with a specifix id and using the given layout. Also apply a CSS class named "style" (to the tooltip root panel) in order to allow custom styling (eg. "Tooltip_NoArrow" to remove tooltip's arrow). */
