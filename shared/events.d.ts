@@ -23,6 +23,8 @@ interface PanelEventNameMap {
 	'CarouselNavSetSelectedIndex':			(index: number) => void,
 	'CheckChildrenScrolledInputView':		() => void,
 	'ClearImageSource':						() => void,
+	/** Fired when the color is changed with a ColorPicker's own controls, but not when setting `currColor` */
+	'ColorPickerColorChanged':				() => void,
 	/** This is right-clicking! */
 	'ContextMenu':							(source: PanelEventSource) => void,
 	'ContextMenuEvent':						(eventText: string) => void,
